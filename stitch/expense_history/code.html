@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Expense History - Financial Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#89ceff",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed": "#001847",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "on-surface-variant": "#424654",
+                    "surface-tint": "#0056d2",
+                    "outline": "#737785",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#dae2ff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#006591",
+                    "tertiary": "#004c6e",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "inverse-primary": "#b2c5ff",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-dim": "#d8dadc",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-tertiary-container": "#b5deff",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-container": "#ccd8ff",
+                    "primary-container": "#0056d2",
+                    "on-secondary-container": "#57657a",
+                    "surface-variant": "#e0e3e5",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c3c6d6",
+                    "surface-container-highest": "#e0e3e5",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "surface": "#f7f9fb",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#515f74",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#001e2f",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-background": "#191c1e",
+                    "surface-container": "#eceef0",
+                    "background": "#f7f9fb",
+                    "error": "#ba1a1a",
+                    "primary": "#0040a1",
+                    "tertiary-fixed": "#c9e6ff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "on-primary-fixed-variant": "#0040a1",
+                    "secondary-container": "#d5e3fc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#f7f9fb] dark:bg-slate-950 flex justify-between items-center px-6 py-4 w-full sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional man in a clean studio setting with soft lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKRvF_tSvc8NJStCkIHD9uMmkcf4DVB_Up6qmHOzXYP6_qxX3e8-IuE2Pu-z_b9W5G-s_komSFTyLPGmYAn4C-k_GFE6_c08412ucFThTA3dIEZxoLU5FskHWvVUSCEoiCpEb6WZsGIlEA1sfDmKmZ6nzn57N2u5ggUxkeycUtgYGMWVhlFaR7LXW132IB4O60DeCWMmx20LcJQSqurOhfGFhH5ofevn1ai0ErM0UjuJGAmZnbKtT6CFNyCp_Is_zVVSHVELGk6g"/>
+</div>
+<span class="text-lg font-bold tracking-tighter text-[#191c1e] dark:text-slate-100 font-headline uppercase">Financial Sanctuary</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f2f4f6] dark:hover:bg-slate-800 transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[#515f74] dark:text-slate-400">settings</span>
+</button>
+</header>
+<main class="px-6 max-w-2xl mx-auto">
+<!-- Search and Filters Section -->
+<section class="mt-4 mb-8">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary/30 focus:bg-surface-container-lowest transition-all text-title-md font-body" placeholder="Search transactions..." type="text"/>
+</div>
+<!-- Chips for Filters -->
+<div class="flex gap-2 mt-4 overflow-x-auto hide-scrollbar pb-2">
+<button class="bg-primary text-on-primary px-5 py-2 rounded-full text-label-sm font-medium flex items-center gap-2 whitespace-nowrap">
+                    All Time
+                    <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="bg-secondary-container text-on-secondary-container px-5 py-2 rounded-full text-label-sm font-medium flex items-center gap-2 hover:bg-surface-container-high transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">sell</span>
+                    Tags
+                </button>
+<button class="bg-secondary-container text-on-secondary-container px-5 py-2 rounded-full text-label-sm font-medium flex items-center gap-2 hover:bg-surface-container-high transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    Date Range
+                </button>
+<button class="bg-secondary-container text-on-secondary-container px-5 py-2 rounded-full text-label-sm font-medium flex items-center gap-2 hover:bg-surface-container-high transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+                    Category
+                </button>
+</div>
+</section>
+<!-- History List -->
+<div class="space-y-10">
+<!-- Group: Today -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<h2 class="text-headline-sm font-headline font-bold tracking-tight text-on-surface">Today</h2>
+<div class="h-[2px] flex-grow bg-surface-container-highest rounded-full opacity-40"></div>
+</div>
+<div class="space-y-4">
+<!-- Transaction Item -->
+<div class="group relative bg-surface-container-lowest p-5 rounded-xl hover:shadow-[0px_12_32px_rgba(25,28,30,0.04)] transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-[1.125rem] text-on-surface">Apple Store Soho</h3>
+<p class="text-body-md text-secondary mt-1">Electronics &amp; Hardware</p>
+<div class="flex gap-2 mt-3">
+<span class="bg-secondary-container/50 text-on-secondary-container px-3 py-1 rounded-full text-[0.6875rem] font-medium tracking-wide">Work</span>
+<span class="bg-secondary-container/50 text-on-secondary-container px-3 py-1 rounded-full text-[0.6875rem] font-medium tracking-wide">Tech</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-headline-sm font-headline font-bold tracking-tight text-on-surface">-$1,299.00</span>
+<p class="text-label-sm text-outline mt-1">14:22 PM</p>
+</div>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="group relative bg-transparent p-5 rounded-xl hover:bg-surface-container-lowest transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-[1.125rem] text-on-surface">The Green Bistro</h3>
+<p class="text-body-md text-secondary mt-1">Dining &amp; Drinks</p>
+<div class="flex gap-2 mt-3">
+<span class="bg-secondary-container/50 text-on-secondary-container px-3 py-1 rounded-full text-[0.6875rem] font-medium tracking-wide">Lifestyle</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-headline-sm font-headline font-bold tracking-tight text-on-surface">-$42.50</span>
+<p class="text-label-sm text-outline mt-1">12:10 PM</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Group: Yesterday -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<h2 class="text-headline-sm font-headline font-bold tracking-tight text-on-surface">Yesterday</h2>
+<div class="h-[2px] flex-grow bg-surface-container-highest rounded-full opacity-40"></div>
+</div>
+<div class="space-y-4">
+<!-- Transaction Item -->
+<div class="group relative bg-transparent p-5 rounded-xl hover:bg-surface-container-lowest transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-[1.125rem] text-on-surface">Vault Auto-Deposit</h3>
+<p class="text-body-md text-secondary mt-1">Savings Growth</p>
+<div class="flex gap-2 mt-3">
+<span class="bg-tertiary-container/10 text-tertiary px-3 py-1 rounded-full text-[0.6875rem] font-medium tracking-wide">Investments</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-headline-sm font-headline font-bold tracking-tight text-primary">+$500.00</span>
+<p class="text-label-sm text-outline mt-1">09:00 AM</p>
+</div>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="group relative bg-transparent p-5 rounded-xl hover:bg-surface-container-lowest transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">commute</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-[1.125rem] text-on-surface">Uber Trip</h3>
+<p class="text-body-md text-secondary mt-1">Transport</p>
+<div class="flex gap-2 mt-3">
+<span class="bg-secondary-container/50 text-on-secondary-container px-3 py-1 rounded-full text-[0.6875rem] font-medium tracking-wide">Travel</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-headline-sm font-headline font-bold tracking-tight text-on-surface">-$18.20</span>
+<p class="text-label-sm text-outline mt-1">Yesterday</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Group: Oct 22 -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<h2 class="text-headline-sm font-headline font-bold tracking-tight text-on-surface">October 22</h2>
+<div class="h-[2px] flex-grow bg-surface-container-highest rounded-full opacity-40"></div>
+</div>
+<div class="space-y-4">
+<!-- Transaction Item -->
+<div class="group relative bg-transparent p-5 rounded-xl hover:bg-surface-container-lowest transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-[1.125rem] text-on-surface">ConEd Electric Bill</h3>
+<p class="text-body-md text-secondary mt-1">Utilities</p>
+<div class="flex gap-2 mt-3">
+<span class="bg-secondary-container/50 text-on-secondary-container px-3 py-1 rounded-full text-[0.6875rem] font-medium tracking-wide">Recurring</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-headline-sm font-headline font-bold tracking-tight text-on-surface">-$84.15</span>
+<p class="text-label-sm text-outline mt-1">11:45 AM</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0px_-12px_32px_rgba(25,28,30,0.06)] rounded-t-[1.5rem]">
+<a class="flex flex-col items-center justify-center text-[#515f74] dark:text-slate-400 px-5 py-1.5 hover:text-[#0040a1] dark:hover:text-blue-300 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-[0.6875rem] font-medium font-body">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#d5e3fc] dark:bg-blue-900/30 text-[#0040a1] dark:text-blue-200 rounded-full px-5 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-[0.6875rem] font-medium font-body">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#515f74] dark:text-slate-400 px-5 py-1.5 hover:text-[#0040a1] dark:hover:text-blue-300 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="text-[0.6875rem] font-medium font-body">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#515f74] dark:text-slate-400 px-5 py-1.5 hover:text-[#0040a1] dark:hover:text-blue-300 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1">sell</span>
+<span class="text-[0.6875rem] font-medium font-body">Tags</span>
+</a>
+</nav>
+</body></html>

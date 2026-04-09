@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Financial Sanctuary",
+    "slug": "financial-sanctuary",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#0040a1"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.financialsanctuary.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Used to attach receipts to transactions."
+      }
+    },
+    "android": {
+      "package": "com.financialsanctuary.app"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "scheme": "financialsanctuary",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

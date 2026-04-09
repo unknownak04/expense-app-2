@@ -1,0 +1,83 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {userId}
+// Fields:
+//   - uid: string (required) - Firebase Auth UID
+//   - email: string (required) - User email
+//   - displayName: string (required) - User display name
+//   - photoURL: string (optional) - User photo URL
+//   - totalBalance: number (required) - Current balance
+//
+// Collection: transactions
+// Document ID: {transactionId}
+// Fields:
+//   - amount: number (required) - Transaction amount
+//   - description: string (required) - Description
+//   - date: string (required) - ISO date string
+//   - account: string (required) - Account name
+//   - category: string (required) - Category/Tag name
+//   - userId: string (required) - Owner UID
+//   - createdAt: timestamp (required) - Server timestamp
+//   - type: string (required) - 'expense' or 'income'
+//
+// ===============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.userId;
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Domain Validators
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'totalBalance']) &&
+             data.uid == request.auth.uid &&
+             isValidEmail(data.email) &&
+             data.displayName is string && data.displayName.size() < 100 &&
+             data.totalBalance is number;
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll(['amount', 'description', 'date', 'account', 'category', 'userId', 'type']) &&
+             data.amount is number && data.amount >= 0 &&
+             data.description is string && data.description.size() < 200 &&
+             data.date is string &&
+             data.account is string &&
+             data.category is string &&
+             data.userId == request.auth.uid &&
+             data.type in ['expense', 'income'];
+    }
+
+    // Rules
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data);
+    }
+
+    match /transactions/{transactionId} {
+      allow read: if isAuthenticated() && (resource == null || resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated() && isValidTransaction(request.resource.data);
+      allow update: if isDocOwner() && isValidTransaction(request.resource.data);
+      allow delete: if isDocOwner();
+    }
+  }
+}
